@@ -2,6 +2,8 @@
 
 `38. Express에서 Vitest로 테스트하기` 과정의 누적 시작 코드입니다.
 
+학생용 공개 저장소는 [winverse/codeit-fs-vitest-starter](https://github.com/winverse/codeit-fs-vitest-starter)입니다.
+
 ## 시작 상태
 
 - Node.js 26, TypeScript 7과 pnpm 11을 사용합니다.
@@ -13,6 +15,8 @@
 ## 시작 확인
 
 ```bash
+git clone https://github.com/winverse/codeit-fs-vitest-starter.git
+cd codeit-fs-vitest-starter
 pnpm install --frozen-lockfile
 pnpm run typecheck
 ```
