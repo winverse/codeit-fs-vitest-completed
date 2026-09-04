@@ -3,3 +3,8 @@ allowBuilds:
   bcrypt: true
   prisma: true
   unrs-resolver: true
+minimumReleaseAgeExclude:
+  - '@vitest/mocker@5.0.0'
+  - '@vitest/spy@5.0.0'
+  - vitest@5.0.0
+  - '@vitest/coverage-v8@5.0.0'

@@ -1,6 +1,6 @@
 {
   "compilerOptions": {
-    "target": "ES2022", // Node.js 26에서 지원하는 현대 문법을 기준으로 타입을 해석합니다.
+    "target": "ES2022", // 현재 프로젝트의 Node.js 환경에서 지원하는 문법을 기준으로 타입을 해석합니다.
     "module": "nodenext", // Node.js의 ESM/CJS 해석 규칙에 맞춰 모듈 형식을 읽습니다.
     "moduleResolution": "nodenext", // import 경로를 Node.js 방식으로 해석합니다.
     "strict": true, // null/undefined 포함 각종 느슨한 타입 허용을 막습니다.
