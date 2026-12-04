@@ -4,6 +4,8 @@
   "description": "",
   "type": "module",
   "imports": {
+    "#src/*": "./src/*",
+    "#test/*": "./test/*",
     "#config": "./src/config/config.js",
     "#prisma/*": "./src/prisma/*",
     "#repositories": "./src/repositories/index.js",
@@ -20,11 +22,15 @@
   },
   "scripts": {
     "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "vitest run --config vitest.e2e.config.ts",
     "build": "tsdown src/main.ts",
     "dev": "tsx watch --env-file=./env/.env.development src/main.ts",
     "start": "node --env-file=./env/.env.development dist/main.mjs",
     "prisma:emit": "dotenv -e ./env/.env.development -- prisma contract emit",
     "prisma:init": "dotenv -e ./env/.env.development -- prisma db init",
+    "prisma:init:test": "dotenv -e ./env/.env.test -- prisma db init",
     "campsites:sync": "tsx --env-file=./env/.env.development src/scripts/sync-campsites.ts",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
@@ -48,11 +54,16 @@
   "devDependencies": {
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.6",
+    "@types/supertest": "^7.2.1",
+    "@vitest/coverage-v8": "^5.1.2",
     "dotenv-cli": "^11.1.0",
     "prettier": "^3.10.1",
     "prisma": "8.0.0-rc.34",
+    "supertest": "^7.3.2",
     "tsdown": "^0.23.7",
     "tsx": "^4.23.15",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
+    "vitest-mock-extended": "^6.0.1"
   }
 }

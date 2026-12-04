@@ -1,33 +1,33 @@
-# codeit-fs-vitest-starter
+# codeit-fs-vitest-completed
 
-`Express에서 Vitest로 테스트하기` 토픽의 누적 시작 코드입니다. 앞 토픽 `Express에 TypeScript 적용하기`에서 완성한 캠핑 플래너 서버에 Vitest로 서비스 단위 테스트, HTTP 통합 테스트, Prisma 리포지토리 테스트, 테스트용 PostgreSQL 데이터베이스를 쓰는 E2E 테스트를 차례로 추가합니다.
+캠핑 플래너 서버에 Vitest로 테스트를 더한 완성 코드입니다. 앞 토픽 `Express에 TypeScript 적용하기`에서 완성한 서버에 서비스 단위 테스트, HTTP 통합 테스트, Prisma 리포지토리 테스트, 테스트용 PostgreSQL 데이터베이스를 쓰는 E2E 테스트를 차례로 추가한 결과입니다.
 
-학생용 공개 저장소는 [winverse/codeit-fs-vitest-starter](https://github.com/winverse/codeit-fs-vitest-starter)입니다.
+## 구성
 
-## 시작 상태
+- `src/`의 애플리케이션 코드는 앞 토픽에서 완성한 코드와 같습니다.
+- 테스트는 실행 범위에 따라 `test/` 아래 폴더로 나눕니다.
+  - `test/unit/`: 스키마·서비스·리포지토리를 직접 호출하는 단위 테스트
+  - `test/integration/`: Supertest로 Express 앱에 요청을 보내는 HTTP 통합 테스트
+  - `test/e2e/`: 테스트용 데이터베이스까지 실제로 쓰는 E2E 테스트(`.e2e.ts`)
+  - `test/fixtures/`는 고정 데이터, `test/stubs/`는 테스트 대역, `test/helpers/`는 통합 테스트용 앱 조립 함수입니다.
+- `vitest.config.ts`는 `env/.env.test`를 읽고, `test/` 아래의 `.test.ts` 파일을 실행하며, 커버리지를 측정할 소스 범위를 정합니다.
+- `vitest.e2e.config.ts`는 `env/.env.test`를 읽고, `test/e2e/` 아래의 `.e2e.ts` 파일만 실행합니다. `DATABASE_URL`의 데이터베이스 이름이 `_test`로 끝나지 않으면 테스트를 시작하지 않습니다.
 
-- Express, Prisma, Zod와 awilix로 만든 캠핑 플래너 서버가 준비되어 있습니다. `src/`의 코드는 앞 토픽에서 완성한 코드와 같습니다.
-- 앞 토픽의 완성 코드에 테스트를 위한 설정만 더했습니다.
-  - `tsconfig.json`이 `test/` 폴더의 TypeScript 파일도 타입 검사합니다.
-  - `env/.env.test.example`에 테스트 실행에 사용할 환경 변수의 예시가 있습니다. 데이터베이스 이름은 개발 데이터베이스와 다른 `camping_planner_test`입니다. 교재를 따라 이 파일을 복사해 `env/.env.test`를 만들고 사용자와 비밀번호를 바꿉니다.
-  - `.gitignore`가 테스트 커버리지 결과 폴더 `coverage`와 직접 만든 `env/.env.test`를 Git과 Prettier 검사 대상에서 뺍니다.
-- Vitest와 테스트 파일은 아직 없습니다.
-
-## 진행 방식
-
-- 같은 clone에서 테스트를 누적해 작성합니다.
-- 테스트는 `test/` 아래에 만들고, 고정 데이터는 `test/fixtures/`, 테스트 대역은 `test/stubs/`에 둡니다. `package.json`의 테스트 명령과 Vitest 설정 파일(`vitest.config.ts`, `vitest.e2e.config.ts`)도 추가·수정합니다.
-- `src/`의 애플리케이션 코드는 테스트를 작성하는 동안 수정하지 않습니다.
-
-## 시작 확인
+## 실행
 
 ```bash
-git clone https://github.com/winverse/codeit-fs-vitest-starter.git
-cd codeit-fs-vitest-starter
 pnpm install --frozen-lockfile
+cp env/.env.test.example env/.env.test
 pnpm run typecheck
+pnpm test
+pnpm test --coverage
 ```
 
-`typecheck`가 오류 없이 끝나면 시작 준비가 완료된 것입니다. 아직 `test/` 폴더와 `vitest.config.ts`가 없는 상태가 정상입니다.
+`env/.env.test`를 만든 뒤 `DATABASE_URL`의 사용자와 비밀번호를 자신의 PostgreSQL에 맞게 바꿉니다. `pnpm test`는 데이터베이스 없이 단위·통합 테스트를 실행합니다.
 
-서버를 직접 실행하려면 앞 토픽과 같이 `env/.env.example`을 복사해 `env/.env.development`를 만들고 데이터베이스와 고캠핑 API 인증키를 준비합니다.
+E2E 테스트는 PostgreSQL에 `camping_planner_test` 데이터베이스를 만든 뒤 실행합니다. 처음 한 번은 테이블을 만들어야 합니다.
+
+```bash
+pnpm prisma:init:test
+pnpm test:e2e
+```
