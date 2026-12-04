@@ -71,5 +71,6 @@ describe('캠핑 플래너 API', () => {
       success: false,
       message: '허용되지 않은 상태 변경입니다.',
     });
+    expect(environment.tripRepository.findById).toHaveBeenCalledWith(1);
   });
 });
