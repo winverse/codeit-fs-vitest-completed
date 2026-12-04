@@ -1,62 +1,58 @@
 {
-  "name": "codeit-fs-vitest-starter",
+  "name": "camping-planner-server",
   "version": "1.0.0",
   "description": "",
-  "private": true,
   "type": "module",
-  "main": "./src/main.ts",
   "imports": {
-    "#generated/prisma/client.js": "./generated/prisma/client.ts",
-    "#common": "./src/common/index.ts",
-    "#config": "./src/config/index.ts",
-    "#controllers": "./src/controllers/index.ts",
-    "#db": "./src/db/index.ts",
-    "#middlewares": "./src/middlewares/index.ts",
-    "#providers": "./src/providers/index.ts",
-    "#repositories": "./src/repositories/index.ts",
-    "#services": "./src/services/index.ts"
+    "#config": "./src/config/config.js",
+    "#prisma/*": "./src/prisma/*",
+    "#repositories": "./src/repositories/index.js",
+    "#constants": "./src/common/constants/index.js",
+    "#exceptions": "./src/common/exceptions/index.js",
+    "#schemas": "./src/common/schemas/index.js",
+    "#mappers": "./src/common/mappers/index.js",
+    "#di": "./src/common/di/container.js",
+    "#controllers": "./src/controllers/index.js",
+    "#services": "./src/services/index.js",
+    "#middlewares": "./src/middlewares/index.js",
+    "#providers": "./src/providers/index.js",
+    "#interfaces": "./src/interfaces/index.js"
   },
   "scripts": {
-    "postinstall": "dotenv -e ./env/.env.test -- prisma generate",
-    "dev": "nodemon --watch src --ext ts --exec \"pnpm build && dotenv -e ./env/.env.development -- node dist/src/main.js\"",
-    "build": "tsc -p tsconfig.build.json && tsc-alias -p tsconfig.build.json",
-    "prod": "dotenv -e ./env/.env.development -- node dist/src/main.js",
     "typecheck": "tsc --noEmit",
-    "test": "dotenv -e ./env/.env.test -- vitest run",
-    "test:watch": "dotenv -e ./env/.env.test -- vitest",
+    "build": "tsdown src/main.ts",
+    "dev": "tsx watch --env-file=./env/.env.development src/main.ts",
+    "start": "node --env-file=./env/.env.development dist/main.mjs",
+    "prisma:emit": "dotenv -e ./env/.env.development -- prisma contract emit",
+    "prisma:init": "dotenv -e ./env/.env.development -- prisma db init",
+    "campsites:sync": "tsx --env-file=./env/.env.development src/scripts/sync-campsites.ts",
     "format": "prettier --write .",
-    "prisma:generate": "dotenv -e ./env/.env.development -- prisma generate",
-    "prisma:migrate": "dotenv -e ./env/.env.development -- prisma migrate dev",
-    "prisma:studio": "dotenv -e ./env/.env.development -- prisma studio"
+    "format:check": "prettier --check ."
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "packageManager": "pnpm@11.24.0",
-  "engines": {
-    "node": ">=24 <25"
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "^12.21.0",
+      "onFail": "download"
+    }
   },
   "dependencies": {
-    "@prisma/adapter-pg": "7.10.0",
-    "@prisma/client": "7.10.0",
-    "bcrypt": "^6.0.0",
-    "dotenv": "^17.4.2",
-    "dotenv-cli": "^11.0.0",
-    "express": "^5.2.1",
-    "reflect-metadata": "^0.2.2",
-    "tsyringe": "^4.10.0",
-    "zod": "^4.4.3"
+    "@prisma/orm-postgres": "8.0.0-rc.24",
+    "awilix": "^13.0.7",
+    "express": "^5.3.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@types/bcrypt": "^6.0.0",
     "@types/express": "^5.0.6",
-    "@types/node": "^24.13.3",
-    "nodemon": "^3.1.14",
-    "prettier": "^3.9.6",
-    "prisma": "7.10.0",
-    "tsc-alias": "^1.9.2",
-    "typescript": "7.0.2",
-    "vite": "^8.2.2",
-    "vitest": "^5.0.0"
+    "@types/node": "^26.6.6",
+    "dotenv-cli": "^11.1.0",
+    "prettier": "^3.10.1",
+    "prisma": "8.0.0-rc.34",
+    "tsdown": "^0.23.7",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
   }
 }

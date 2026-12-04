@@ -1,15 +1,15 @@
-import 'reflect-metadata';
 import { config } from '#config';
-import { Controller } from '#controllers';
 import { App } from './app.js';
-import { setupContainer } from './common/di/container.js';
+import { createContainer } from '#di';
 
 async function bootstrap() {
-  const container = setupContainer();
-  const controller = container.resolve(Controller);
+  const { controller } = createContainer();
 
   const app = new App(controller);
-  app.listen(config.PORT);
+  await app.listen(config.PORT);
 }
 
-bootstrap();
+bootstrap().catch((error) => {
+  console.error('애플리케이션 시작 실패:', error);
+  process.exitCode = 1;
+});

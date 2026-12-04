@@ -1,9 +1,10 @@
-import express, { type Express } from 'express';
-import { errorHandler } from '#middlewares';
+import type { Express } from 'express';
+import express from 'express';
 import type { Controller } from '#controllers';
+import { cors, errorHandler } from '#middlewares';
 
 export class App {
-  public readonly app: Express;
+  app: Express;
 
   constructor(controller: Controller) {
     this.app = express();
@@ -12,21 +13,29 @@ export class App {
     this.errorHandling();
   }
 
-  private middleware() {
+  middleware() {
+    this.app.use(cors);
     this.app.use(express.json());
   }
 
-  private routes(controller: Controller) {
+  routes(controller: Controller) {
     this.app.use('/api', controller.routes());
   }
 
-  private errorHandling() {
+  errorHandling() {
     this.app.use(errorHandler);
   }
 
   listen(port: number) {
-    return this.app.listen(port, () => {
-      console.log(`Server is running on port ${port}`);
+    return new Promise<void>((resolve, reject) => {
+      this.app.listen(port, (error) => {
+        if (error) {
+          reject(error);
+          return;
+        }
+        console.log(`서버가 ${port}번 포트에서 실행 중입니다.`);
+        resolve();
+      });
     });
   }
 }

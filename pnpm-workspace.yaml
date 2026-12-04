@@ -1,10 +1,10 @@
 allowBuilds:
-  '@prisma/engines': true
-  bcrypt: true
-  prisma: true
-  unrs-resolver: true
-minimumReleaseAgeExclude:
-  - '@vitest/mocker@5.0.0'
-  - '@vitest/spy@5.0.0'
-  - vitest@5.0.0
-  - '@vitest/coverage-v8@5.0.0'
+  esbuild: true
+  workerd: true
+permissions:
+  '@prisma/orm-postgres':
+    skills: false
+  prisma:
+    skills: false
+  tsdown:
+    skills: false

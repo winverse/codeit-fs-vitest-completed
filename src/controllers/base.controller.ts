@@ -1,11 +1,12 @@
-import { Router } from 'express';
+import type { Router } from 'express';
+import express from 'express';
 
 export abstract class BaseController {
-  public readonly router: Router;
+  router: Router;
 
   constructor() {
-    this.router = Router();
+    this.router = express.Router();
   }
 
-  public abstract routes(): Router;
+  abstract routes(): Router;
 }

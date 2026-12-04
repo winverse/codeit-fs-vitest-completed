@@ -1,1 +1,1 @@
-export * from "./password.provider.js";
+export * from './gocamping.provider.js';

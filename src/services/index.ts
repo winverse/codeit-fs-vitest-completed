@@ -1,1 +1,2 @@
-export * from './user.service.js';
+export * from './campsite.service.js';
+export * from './trip.service.js';
