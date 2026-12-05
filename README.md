@@ -18,7 +18,7 @@
 ```bash
 pnpm install
 cp env/.env.example env/.env.test
-pnpm run typecheck
+pnpm typecheck
 pnpm test
 pnpm test --coverage
 ```
