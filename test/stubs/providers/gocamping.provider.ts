@@ -1,6 +1,6 @@
 import { vi } from 'vitest';
 import { GoCampingProvider } from '#providers';
-import type { Stub } from './stub.interface.js';
+import type { Stub } from '../stub.interface.js';
 
 export class GoCampingProviderStub
   extends GoCampingProvider

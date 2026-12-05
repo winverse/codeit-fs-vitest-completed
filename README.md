@@ -9,7 +9,7 @@
   - `test/unit/`: 스키마·서비스·리포지토리를 직접 호출하는 단위 테스트
   - `test/integration/`: Supertest로 Express 앱에 요청을 보내는 HTTP 통합 테스트
   - `test/e2e/`: 테스트용 데이터베이스까지 실제로 쓰는 E2E 테스트(`.e2e.ts`)
-  - `test/fixtures/`는 고정 데이터, `test/stubs/`는 테스트 대역, `test/helpers/`는 통합 테스트용 앱 조립 함수입니다.
+  - `test/fixtures/`는 고정 데이터, `test/stubs/`는 테스트 대역(대신하는 클래스의 `src` 폴더에 맞춰 `repositories/`·`providers/`로 나눔), `test/helpers/`는 통합 테스트용 앱 조립 함수입니다.
 - `vitest.config.ts`는 `env/.env.test`를 읽고, `test/` 아래의 `.test.ts` 파일을 실행하며, 커버리지를 측정할 소스 범위를 정합니다.
 - `vitest.e2e.config.ts`는 `env/.env.test`를 읽고, `test/e2e/` 아래의 `.e2e.ts` 파일만 실행합니다. `DATABASE_URL`의 데이터베이스 이름이 `_test`로 끝나지 않으면 테스트를 시작하지 않습니다.
 

@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, test } from 'vitest';
 import { ERROR_MESSAGE } from '#constants';
 import { TripService } from '#services';
 import { bookedTrip, doneTrip, wishTrip } from '#test/fixtures/trips.js';
-import { TripRepositoryStub } from '#test/stubs/trip.repository.js';
+import { TripRepositoryStub } from '#test/stubs/repositories/trip.repository.js';
 
 describe('TripService.getTrip', () => {
   test('리포지토리가 돌려준 캠핑 계획을 그대로 돌려준다', async () => {

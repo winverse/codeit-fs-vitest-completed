@@ -1,7 +1,7 @@
 import { vi } from 'vitest';
 import type { Db } from '#prisma/db.js';
 import { TripRepository } from '#repositories';
-import type { Stub } from './stub.interface.js';
+import type { Stub } from '../stub.interface.js';
 
 export class TripRepositoryStub
   extends TripRepository

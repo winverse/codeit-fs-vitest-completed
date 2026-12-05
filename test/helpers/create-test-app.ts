@@ -1,9 +1,9 @@
 import { CampsiteController, Controller, TripController } from '#controllers';
 import { CampsiteService, TripService } from '#services';
 import { App } from '#src/app.js';
-import { CampsiteRepositoryStub } from '#test/stubs/campsite.repository.js';
-import { GoCampingProviderStub } from '#test/stubs/gocamping.provider.js';
-import { TripRepositoryStub } from '#test/stubs/trip.repository.js';
+import { CampsiteRepositoryStub } from '#test/stubs/repositories/campsite.repository.js';
+import { GoCampingProviderStub } from '#test/stubs/providers/gocamping.provider.js';
+import { TripRepositoryStub } from '#test/stubs/repositories/trip.repository.js';
 
 export function createTestApp() {
   const tripRepository = new TripRepositoryStub();
