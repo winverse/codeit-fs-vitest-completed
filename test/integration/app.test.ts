@@ -1,7 +1,12 @@
 import { beforeEach, describe, expect, test } from 'vitest';
 import type { Express } from 'express';
 import request from 'supertest';
-import { doneTrip, wishTrip, wishTripRow } from '#test/fixtures/trips.js';
+import {
+  bookedTrip,
+  doneTrip,
+  wishTrip,
+  wishTripRow,
+} from '#test/fixtures/trips.js';
 import { createTestApp } from '#test/helpers/create-test-app.js';
 import type { TripRepositoryStub } from '#test/stubs/repositories/trip.repository.js';
 
@@ -46,6 +51,31 @@ describe('캠핑 플래너 API', () => {
       campsiteId: 3,
       people: 2,
       memo: '장작 챙기기',
+    });
+  });
+
+  test('PATCH /api/trips/:id는 허용된 상태 변경에 200으로 응답한다', async () => {
+    tripRepository.findById
+      .mockResolvedValueOnce(wishTrip)
+      .mockResolvedValueOnce(bookedTrip);
+    tripRepository.update.mockResolvedValue(1);
+
+    const response = await request(app)
+      .patch('/api/trips/1')
+      .send({ status: 'booked' });
+
+    expect(response.status).toBe(200);
+    expect(response.body).toEqual({
+      id: 1,
+      campsite: { id: 3, name: '초록숲 캠핑장', imageUrl: null },
+      people: 2,
+      status: 'booked',
+      rating: null,
+      memo: '장작 챙기기',
+      allowedNextStatuses: ['done', 'canceled'],
+    });
+    expect(tripRepository.update).toHaveBeenCalledWith(1, 'wish', {
+      status: 'booked',
     });
   });
 
