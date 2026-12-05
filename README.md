@@ -17,13 +17,13 @@
 
 ```bash
 pnpm install
-cp env/.env.test.example env/.env.test
+cp env/.env.example env/.env.test
 pnpm run typecheck
 pnpm test
 pnpm test --coverage
 ```
 
-`env/.env.test`를 만든 뒤 `DATABASE_URL`의 사용자와 비밀번호를 자신의 PostgreSQL에 맞게 바꿉니다. `pnpm test`는 데이터베이스 없이 단위·통합 테스트를 실행합니다.
+`env/.env.test`를 만든 뒤 `DATABASE_URL`의 사용자와 비밀번호를 자신의 PostgreSQL에 맞게 바꾸고, 데이터베이스 이름을 `camping_planner_test`로 바꿉니다. `pnpm test`는 데이터베이스 없이 단위·통합 테스트를 실행합니다.
 
 E2E 테스트는 PostgreSQL에 `camping_planner_test` 데이터베이스를 만든 뒤 실행합니다. 처음 한 번은 테이블을 만들어야 합니다.
 
