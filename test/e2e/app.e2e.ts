@@ -51,6 +51,32 @@ describe('캠핑 플래너 API E2E', () => {
     const listResponse = await request(app).get('/api/trips');
 
     expect(response.status).toBe(409);
+    expect(response.body).toEqual({
+      success: false,
+      message: '허용되지 않은 상태 변경입니다.',
+    });
     expect(listResponse.body).toMatchObject([{ id: trip.id, status: 'done' }]);
+  });
+
+  test('PATCH /api/trips/:id가 다녀오지 않은 계획의 별점을 거부하면 별점이 저장되지 않는다', async () => {
+    const trip = await db.orm.public.Trip.create({
+      campsiteId: campsite.id,
+      people: 2,
+      status: 'wish',
+    });
+
+    const response = await request(app)
+      .patch(`/api/trips/${trip.id}`)
+      .send({ rating: 5 });
+    const listResponse = await request(app).get('/api/trips');
+
+    expect(response.status).toBe(409);
+    expect(response.body).toEqual({
+      success: false,
+      message: '별점은 다녀온 계획에만 남길 수 있습니다.',
+    });
+    expect(listResponse.body).toMatchObject([
+      { id: trip.id, status: 'wish', rating: null },
+    ]);
   });
 });
