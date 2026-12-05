@@ -16,7 +16,7 @@
 ## 실행
 
 ```bash
-pnpm install --frozen-lockfile
+pnpm install
 cp env/.env.test.example env/.env.test
 pnpm run typecheck
 pnpm test
